@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clase 1 — Material del alumno</title>
+<style>
+  :root { --ink:#1f2333; --muted:#5e6378; --line:#dde0ea; --accent:#4b4fd6; --soft:#f2f3fb; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .page { max-width:820px; margin:0 auto; padding:40px 16px 64px; }
+  header.top { border-bottom:2px solid var(--ink); padding-bottom:14px; margin-bottom:28px; }
+  .kicker { font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  h1 { margin:.2em 0 .1em; font-size:1.9rem; }
+  .sub { color:var(--muted); margin:0; }
+  h2 { font-size:1.25rem; margin:40px 0 12px; padding-top:8px; border-top:1px solid var(--line); }
+  h3 { font-size:1rem; margin:20px 0 6px; }
+  code { background:var(--soft); padding:1px 5px; border-radius:4px; font-size:.9em; }
+  pre { background:var(--soft); padding:14px; border-radius:8px; overflow-x:auto; font-size:.85rem; line-height:1.45; }
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:.93rem; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--soft); }
+  td.n { text-align:right; white-space:nowrap; }
+  ul.check { list-style:none; padding-left:0; }
+  ul.check li::before { content:"☐ "; color:var(--accent); }
+  .box { border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; padding:12px 16px; background:#fafbff; margin:14px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .card b { display:block; margin-bottom:4px; }
+  ol.q li { margin-bottom:22px; }
+  ol.q li::after { content:""; display:block; border-bottom:1px dashed var(--line); height:26px; }
+  .break { page-break-before:always; }
+  @media print { .page { padding-top:0; } h2 { break-after:avoid; } pre, .box, table { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <div class="kicker">Clase 1 de 16 · HTML5</div>
+  <h1>Introducción a HTML5 y desarrollo web</h1>
+  <p class="sub">Proyecto integrador: <strong>User Management System</strong></p>
+</header>
+
+<h2>1. Resumen de la clase</h2>
+
+<div class="grid">
+  <div class="card"><b>HTML</b>Estructura y significado del contenido.</div>
+  <div class="card"><b>CSS</b>Diseño visual: colores, tamaños, disposición.</div>
+  <div class="card"><b>JavaScript</b>Comportamiento e interacción.</div>
+</div>
+
+<h3>Estructura mínima de un documento HTML5</h3>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Título de la pestaña&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Contenido visible --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+<h3>Etiquetas semánticas</h3>
+<table>
+  <tr><th>Etiqueta</th><th>Propósito</th></tr>
+  <tr><td><code>&lt;header&gt;</code></td><td>Encabezado de la página o sección</td></tr>
+  <tr><td><code>&lt;nav&gt;</code></td><td>Navegación principal</td></tr>
+  <tr><td><code>&lt;main&gt;</code></td><td>Contenido principal (uno por página)</td></tr>
+  <tr><td><code>&lt;section&gt;</code></td><td>Sección temática</td></tr>
+  <tr><td><code>&lt;article&gt;</code></td><td>Contenido independiente</td></tr>
+  <tr><td><code>&lt;aside&gt;</code></td><td>Contenido complementario</td></tr>
+  <tr><td><code>&lt;footer&gt;</code></td><td>Pie de página o sección</td></tr>
+</table>
+
+<h3>Claves de formularios</h3>
+<div class="box">
+  <strong>id ≠ name.</strong> <code>id</code> identifica el elemento en el documento (lo usa <code>label for</code>).
+  <code>name</code> es el nombre del dato que se envía con el formulario.
+</div>
+<div class="box">
+  <strong>GET</strong> pone los datos en la URL · <strong>POST</strong> los envía en el cuerpo de la solicitud.
+  Ninguno cifra por sí mismo: eso lo hace <strong>HTTPS</strong>. Nunca enviar contraseñas por GET.
+</div>
+<div class="box">
+  <strong>Botones:</strong> <code>type="submit"</code> envía · <code>type="reset"</code> limpia ·
+  <code>type="button"</code> no hace nada por sí solo. Dentro de un form, un botón sin <code>type</code> es <em>submit</em>.
+</div>
+
+<h2>2. Preguntas de repaso</h2>
+<ol class="q">
+  <li>¿Qué diferencia existe entre <code>id</code> y <code>name</code>?</li>
+  <li>¿Qué sucede si un campo tiene el atributo <code>required</code>?</li>
+  <li>¿Cuál es la diferencia entre GET y POST?</li>
+  <li>¿Qué diferencia existe entre <code>type="button"</code> y <code>type="submit"</code>?</li>
+  <li>¿Para qué utilizamos <code>label</code>?</li>
+  <li>¿Qué diferencia existe entre <code>div</code> y <code>section</code>?</li>
+  <li>¿Cómo podemos navegar desde <code>register.html</code> hacia <code>success.html</code>?</li>
+</ol>
+
+<h2 class="break">3. Desafío individual — Formulario de contacto</h2>
+<p>Creá el archivo <code>contact.html</code> dentro de <code>user-management-system/</code>. Tiempo: 10 minutos.</p>
+
+<h3>Debe contener</h3>
+<ul class="check">
+  <li>Nombre completo</li>
+  <li>Email</li>
+  <li>Teléfono</li>
+  <li>Un selector de motivo de contacto</li>
+  <li>Un campo de mensaje</li>
+  <li>Un checkbox de aceptación</li>
+  <li>Un botón para enviar</li>
+  <li>Un enlace para regresar al inicio</li>
+</ul>
+
+<h3>Condiciones</h3>
+<ul class="check">
+  <li>Todos los campos principales tienen su <code>label</code></li>
+  <li>Los campos obligatorios usan <code>required</code></li>
+  <li>El email usa <code>type="email"</code></li>
+  <li>El mensaje usa <code>textarea</code></li>
+  <li>El selector tiene al menos tres opciones</li>
+  <li>El documento tiene estructura HTML5 completa</li>
+</ul>
+
+<h3>Criterios de evaluación</h3>
+<table>
+  <tr><th>Competencia</th><th style="text-align:right">Puntos</th><th style="text-align:right">Obtenido</th></tr>
+  <tr><td>Estructura HTML correcta</td><td class="n">20</td><td class="n">____</td></tr>
+  <tr><td>Uso de elementos semánticos</td><td class="n">15</td><td class="n">____</td></tr>
+  <tr><td>Implementación de inputs</td><td class="n">20</td><td class="n">____</td></tr>
+  <tr><td>Uso correcto de atributos</td><td class="n">20</td><td class="n">____</td></tr>
+  <tr><td>Navegación entre páginas</td><td class="n">15</td><td class="n">____</td></tr>
+  <tr><td>Organización y legibilidad</td><td class="n">10</td><td class="n">____</td></tr>
+  <tr><th>Total</th><th style="text-align:right">100</th><th style="text-align:right">____</th></tr>
+</table>
+
+<h2>4. Tarea para la próxima clase — Página personal</h2>
+<p><strong>Objetivo:</strong> reforzar HTML y preparar el terreno para CSS. Archivo sugerido: <code>perfil/index.html</code>.</p>
+<ul class="check">
+  <li>Encabezado con tu nombre</li>
+  <li>Sección de presentación personal</li>
+  <li>Sección de conocimientos tecnológicos</li>
+  <li>Lista de habilidades</li>
+  <li>Imagen de perfil (con <code>alt</code>)</li>
+  <li>Enlaces a LinkedIn y GitHub (en otra pestaña)</li>
+  <li>Formulario de contacto</li>
+  <li>Pie de página</li>
+</ul>
+<div class="box">
+  <strong>Condición:</strong> usar HTML semántico y separar correctamente las secciones.
+  <strong>No usar CSS todavía.</strong> Lo que se evalúa es la estructura y el significado de los elementos.
+</div>
+
+<h2>5. Estructura esperada al final de la clase</h2>
+<pre>user-management-system/
+├── index.html      Página de inicio
+├── register.html   Formulario de registro
+├── success.html    Página de confirmación
+└── contact.html    Desafío individual</pre>
+
+</div>
+</body>
+</html>

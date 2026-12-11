@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de usuarios (con CSS)</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            background: #f3f4f8;
+            color: #1f2333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #1f2333;
+            color: #fff;
+            padding: 16px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        header h1 { font-size: 1.15rem; margin: 0; }
+
+        nav { display: flex; gap: 18px; }
+        nav a { color: #c9cdf5; text-decoration: none; font-size: .95rem; }
+        nav a:hover { color: #fff; }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 48px 16px;
+        }
+
+        section {
+            background: #fff;
+            width: 100%;
+            max-width: 420px;
+            padding: 32px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(31, 35, 51, .08);
+        }
+
+        h2 { margin: 0 0 24px; font-size: 1.5rem; }
+
+        form > div { margin-bottom: 18px; }
+
+        label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: 6px; }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #d4d7e3;
+            border-radius: 8px;
+            font: inherit;
+            background: #fff;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #5b5fe0;
+            box-shadow: 0 0 0 3px rgba(91, 95, 224, .2);
+        }
+
+        form > div:has(input[type="checkbox"]) {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        form > div:has(input[type="checkbox"]) label { display: inline; margin: 0; font-weight: 400; }
+
+        input[type="checkbox"] { width: 18px; height: 18px; accent-color: #5b5fe0; }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: 0;
+            border-radius: 8px;
+            background: #5b5fe0;
+            color: #fff;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover { background: #474bc9; }
+
+        footer {
+            text-align: center;
+            font-size: .85rem;
+            color: #6b7087;
+            padding: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>User Management System</h1>
+
+        <nav>
+            <a href="../user-management-system/index.html">Inicio</a>
+            <a href="../user-management-system/register.html">Registrarse</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Crear una cuenta</h2>
+
+            <form action="../user-management-system/success.html" method="GET">
+
+                <div>
+                    <label for="name">Nombre completo</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Ingresá tu nombre" required>
+                </div>
+
+                <div>
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="ejemplo@email.com" required>
+                </div>
+
+                <div>
+                    <label for="country">País</label>
+                    <select id="country" name="country">
+                        <option value="ar">Argentina</option>
+                        <option value="uy">Uruguay</option>
+                        <option value="cl">Chile</option>
+                    </select>
+                </div>
+
+                <div>
+                    <input type="checkbox" id="terms" name="terms"
+                           value="accepted" required>
+                    <label for="terms">Acepto los términos y condiciones</label>
+                </div>
+
+                <button type="submit">Registrarme</button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>2026 - User Management System</p>
+    </footer>
+
+</body>
+</html>
