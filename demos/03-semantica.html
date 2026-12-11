@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+    DEMO BLOQUE 4 — HTML semántico (45–60 min)
+    Primero mostrar la versión "sólo divs" (abajo, comentada),
+    después esta versión semántica. Visualmente son casi iguales:
+    la diferencia está en el SIGNIFICADO.
+-->
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi sitio web</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Mi aplicación</h1>
+    </header>
+
+    <nav>
+        <a href="../user-management-system/index.html">Inicio</a>
+        <a href="../user-management-system/register.html">Registro</a>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Bienvenido</h2>
+            <p>Esta es mi aplicación web.</p>
+        </section>
+
+        <article>
+            <h2>Últimas novedades</h2>
+            <p>Contenido de interés que tiene sentido por sí solo.</p>
+        </article>
+
+        <aside>
+            Información complementaria.
+        </aside>
+    </main>
+
+    <footer>
+        <p>Todos los derechos reservados.</p>
+    </footer>
+
+    <!--
+    ===== Versión "sopa de divs" (para comparar) =====
+
+    <div class="header">
+        <h1>Mi aplicación</h1>
+    </div>
+    <div class="menu">
+        <a href="#">Inicio</a>
+        <a href="#">Registro</a>
+    </div>
+    <div class="contenido">
+        <div class="bloque">...</div>
+        <div class="noticia">...</div>
+        <div class="lateral">...</div>
+    </div>
+    <div class="pie">...</div>
+
+    Pregunta: ¿cómo sabe un lector de pantalla o Google cuál es el menú?
+    -->
+
+</body>
+</html>

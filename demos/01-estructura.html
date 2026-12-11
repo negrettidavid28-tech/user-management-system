@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+    DEMO BLOQUE 2 — Estructura de un documento HTML5 (10–25 min)
+    Idea para la clase: abrir este archivo en el navegador y luego
+    ir comentando/descomentando líneas para ver qué cambia.
+-->
+<html lang="es">
+
+<head>
+    <!-- Codificación: probá quitarla y ver qué pasa con la ñ y los acentos -->
+    <meta charset="UTF-8">
+
+    <!-- Viewport: necesario para que se vea bien en celulares -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Texto de la pestaña del navegador -->
+    <title>Mi primera página</title>
+</head>
+
+<body>
+
+    <h1>Bienvenido al desarrollo web</h1>
+
+    <p>Esta es mi primera página HTML. Año, acción, corazón: ñ á é í ó ú.</p>
+
+    <!-- ===== Etiquetas, elementos y atributos ===== -->
+
+    <!--  <p>          → etiqueta de apertura
+          Hola mundo   → contenido
+          </p>         → etiqueta de cierre
+          todo junto   → elemento                       -->
+    <p>Hola mundo</p>
+
+    <!-- href es un ATRIBUTO: información adicional del elemento -->
+    <a href="https://www.google.com">Ir a Google</a>
+
+    <!-- ===== Elementos vacíos (sin cierre) ===== -->
+    <hr>
+    <p>Primera línea<br>Segunda línea (después de un br)</p>
+    <input type="text" placeholder="Soy un input, no tengo cierre">
+
+    <!-- ===== Anidamiento ===== -->
+    <!-- Correcto: se cierra en orden inverso al que se abre -->
+    <p>Esto es <strong>muy <em>importante</em></strong>.</p>
+
+    <!-- Incorrecto (no hacerlo): <p>Esto es <strong>muy <em>importante</strong></em>.</p> -->
+
+</body>
+</html>

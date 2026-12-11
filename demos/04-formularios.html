@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de formularios</title>
+</head>
+
+<body>
+
+    <main>
+        <h1>Catálogo de controles de formulario</h1>
+
+        <p>
+            Completá y presioná <strong>Enviar</strong>. Después mirá la URL:
+            cada dato aparece como <code>name=valor</code>.
+        </p>
+
+        <form action="04-formularios.html" method="GET">
+
+            <!-- ===== Inputs de texto ===== -->
+            <h2>Inputs</h2>
+
+            <p>
+                <label for="name">Nombre (text)</label><br>
+                <input type="text" id="name" name="name"
+                       placeholder="Ingresá tu nombre"
+                       minlength="2" maxlength="50" required>
+            </p>
+
+            <p>
+                <label for="email">Email (email)</label><br>
+                <input type="email" id="email" name="email"
+                       placeholder="ejemplo@email.com"
+                       autocomplete="email" required>
+            </p>
+
+            <p>
+                <label for="age">Edad (number)</label><br>
+                <input type="number" id="age" name="age" min="18" max="99">
+            </p>
+
+            <p>
+                <label for="birthdate">Fecha de nacimiento (date)</label><br>
+                <input type="date" id="birthdate" name="birthdate">
+            </p>
+
+            <p>
+                <label for="avatar">Foto (file)</label><br>
+                <input type="file" id="avatar" name="avatar">
+            </p>
+
+            <!-- ===== disabled vs readonly ===== -->
+            <p>
+                <label for="code">Código (readonly: se envía, no se edita)</label><br>
+                <input type="text" id="code" name="code" value="USR-001" readonly>
+            </p>
+
+            <p>
+                <label for="legacy">Campo deshabilitado (disabled: NO se envía)</label><br>
+                <input type="text" id="legacy" name="legacy" value="no viajo" disabled>
+            </p>
+
+            <!-- ===== Radio: mismo name = mismo grupo ===== -->
+            <h2>Radio buttons</h2>
+
+            <input type="radio" id="student" name="role" value="student" checked>
+            <label for="student">Estudiante</label>
+
+            <input type="radio" id="professional" name="role" value="professional">
+            <label for="professional">Profesional</label>
+
+            <!-- ===== Checkbox: una o varias ===== -->
+            <h2>Checkboxes</h2>
+
+            <input type="checkbox" id="html" name="skills" value="html">
+            <label for="html">HTML</label>
+
+            <input type="checkbox" id="css" name="skills" value="css">
+            <label for="css">CSS</label>
+
+            <input type="checkbox" id="js" name="skills" value="js">
+            <label for="js">JavaScript</label>
+
+            <!-- ===== select y textarea ===== -->
+            <h2>Select y textarea</h2>
+
+            <p>
+                <label for="country">País</label><br>
+                <select id="country" name="country">
+                    <option value="ar">Argentina</option>
+                    <option value="uy">Uruguay</option>
+                    <option value="cl">Chile</option>
+                </select>
+            </p>
+
+            <p>
+                <label for="message">Mensaje</label><br>
+                <textarea id="message" name="message" rows="4" cols="40"></textarea>
+            </p>
+
+            <!-- ===== Botones: el comportamiento depende de type ===== -->
+            <h2>Botones</h2>
+
+            <button type="button">button (no hace nada solo)</button>
+            <button type="reset">reset (limpia)</button>
+            <button type="submit">submit (envía)</button>
+
+        </form>
+
+        <!-- ===== Comparación GET vs POST ===== -->
+        <h2>GET vs POST</h2>
+        <p>
+            GET → los datos van en la URL (búsquedas, filtros).<br>
+            POST → los datos van en el cuerpo de la solicitud (crear registros).<br>
+            <strong>Ninguno cifra nada por sí mismo: para eso está HTTPS.</strong>
+        </p>
+    </main>
+
+</body>
+</html>

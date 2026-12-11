@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elementos fundamentales</title>
+</head>
+
+<body>
+
+    <!-- ===== 3.1 Encabezados: jerarquía, no tamaño ===== -->
+    <h1>Título principal</h1>
+    <h2>Sección</h2>
+    <h3>Subsección</h3>
+    <h4>Subsección secundaria</h4>
+    <h5>Otro nivel</h5>
+    <h6>Último nivel</h6>
+
+    <hr>
+
+    <!-- ===== 3.2 Párrafos y formato de texto ===== -->
+    <h2>Formato de texto</h2>
+
+    <p>Este es un párrafo común.</p>
+
+    <p><strong>strong</strong>: indica importancia.</p>
+    <p><em>em</em>: indica énfasis.</p>
+    <p><b>b</b>: llama la atención visualmente, sin importancia semántica.</p>
+    <p><i>i</i>: voz o contenido diferenciado (ej.: un término técnico).</p>
+    <p><mark>mark</mark>: texto resaltado.</p>
+    <p><small>small</small>: texto secundario, letra chica.</p>
+    <p><del>del</del>: texto eliminado.</p>
+
+    <hr>
+
+    <!-- ===== 3.3 Enlaces: rutas absolutas y relativas ===== -->
+    <h2>Enlaces</h2>
+
+    <!-- Ruta absoluta -->
+    <p><a href="https://www.google.com">Ir a Google (misma pestaña)</a></p>
+
+    <!-- Nueva pestaña: rel protege la página original -->
+    <p>
+        <a href="https://www.google.com"
+           target="_blank"
+           rel="noopener noreferrer">
+            Abrir Google en otra pestaña
+        </a>
+    </p>
+
+    <!-- Rutas relativas: dependen de dónde está ESTE archivo -->
+    <p><a href="01-estructura.html">Ir a la demo anterior (mismo directorio)</a></p>
+    <p><a href="../user-management-system/index.html">Ir al proyecto (subir una carpeta con ../)</a></p>
+
+    <hr>
+
+    <!-- ===== 3.4 Imágenes ===== -->
+    <h2>Imágenes</h2>
+
+    <!-- Esta imagen NO existe a propósito: así se ve el texto alt -->
+    <img src="images/perfil.jpg"
+         alt="Fotografía de perfil"
+         width="200">
+
+    <!-- Imagen externa real, con carga diferida -->
+    <p>
+        <img src="https://picsum.photos/200/120"
+             alt="Imagen de ejemplo aleatoria"
+             width="200"
+             height="120"
+             loading="lazy">
+    </p>
+
+    <hr>
+
+    <!-- ===== 3.5 Listas ===== -->
+    <h2>Listas</h2>
+
+    <h3>Desordenada (ul)</h3>
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+    </ul>
+
+    <h3>Ordenada (ol)</h3>
+    <ol>
+        <li>Crear el proyecto</li>
+        <li>Desarrollar la interfaz</li>
+        <li>Probar la aplicación</li>
+    </ol>
+
+    <hr>
+
+    <!-- ===== 3.6 Contenedores: div (bloque) y span (en línea) ===== -->
+    <h2>Contenedores</h2>
+
+    <div>
+        <h3>Información del usuario</h3>
+        <p>Nombre: Leandro</p>
+    </div>
+
+    <p>
+        Mi lenguaje favorito es
+        <span>JavaScript</span>.
+        <!-- El span no cambia nada visualmente: sólo agrupa -->
+    </p>
+
+</body>
+</html>
