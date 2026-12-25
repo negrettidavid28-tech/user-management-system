@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!--
+    DEMO BLOQUE 2 — Selectores CSS (10–25 min)
+    Hacé clic en un selector: se resaltan los elementos que coinciden.
+    Pregunta antes de cada clic: "¿qué elementos creés que va a seleccionar?"
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab: Selectores</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f1f5f9; color: #1e293b; }
+        .wrap { max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+        h1 { margin-top: 0; }
+        .lab { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        @media (min-width: 768px) { .lab { grid-template-columns: 260px 1fr; } }
+        .panel { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; }
+        .selectors { display: flex; flex-direction: column; gap: 8px; }
+        .selectors button {
+            text-align: left; font: 15px/1.2 Consolas, monospace; padding: 10px 12px;
+            border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; cursor: pointer;
+        }
+        .selectors button[aria-pressed="true"] { background: #2563eb; color: #fff; border-color: #2563eb; }
+        pre { background: #172554; color: #e2e8f0; padding: 12px; border-radius: 6px; font-size: 14px; overflow-x: auto; }
+        #stage > *, #stage section > * { border: 1px dashed #cbd5e1; padding: 8px; margin: 8px 0; border-radius: 4px; transition: background .2s, outline .2s; }
+        #stage section { border: 1px solid #94a3b8; padding: 8px; margin-top: 8px; border-radius: 4px; }
+        .tag { font: 12px Consolas, monospace; color: #64748b; display: block; }
+        .match { background: #bfdbfe !important; outline: 2px solid #2563eb; }
+        .count { color: #64748b; font-size: 14px; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>Laboratorio: selectores</h1>
+
+    <div class="lab">
+        <div class="panel">
+            <strong>Elegí un selector</strong>
+            <div class="selectors" id="selectors">
+                <button data-sel="p">p</button>
+                <button data-sel=".highlight">.highlight</button>
+                <button data-sel="#special">#special</button>
+                <button data-sel="section p">section p</button>
+                <button data-sel="#stage > p">#stage &gt; p</button>
+                <button data-sel="[data-role]">[data-role]</button>
+                <button data-sel="*">*</button>
+            </div>
+            <pre id="rule"></pre>
+            <p class="count" id="count"></p>
+        </div>
+
+        <div class="panel" id="stage">
+            <h2>Título principal <span class="tag">&lt;h2&gt;</span></h2>
+            <p class="highlight">Primer párrafo <span class="tag">&lt;p class="highlight"&gt;</span></p>
+            <p id="special">Segundo párrafo <span class="tag">&lt;p id="special"&gt;</span></p>
+            <div class="highlight">Contenedor destacado <span class="tag">&lt;div class="highlight"&gt;</span></div>
+            <section>
+                <span class="tag">&lt;section&gt;</span>
+                <p>Párrafo dentro de section <span class="tag">&lt;p&gt;</span></p>
+                <p data-role="note">Nota dentro de section <span class="tag">&lt;p data-role="note"&gt;</span></p>
+            </section>
+        </div>
+    </div>
+</div>
+
+<script>
+    const stage = document.getElementById('stage');
+    const rule = document.getElementById('rule');
+    const count = document.getElementById('count');
+    const buttons = document.querySelectorAll('#selectors button');
+
+    function apply(sel) {
+        stage.querySelectorAll('.match').forEach(el => el.classList.remove('match'));
+        const scoped = sel === '*' ? '#stage *:not(.tag)' : (sel.startsWith('#stage') ? sel : '#stage ' + sel);
+        const found = document.querySelectorAll(scoped);
+        found.forEach(el => el.classList.add('match'));
+        rule.textContent = sel + ' {\n    background-color: lightblue;\n}';
+        count.textContent = found.length + ' elemento(s) coinciden.';
+        buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.sel === sel));
+    }
+
+    buttons.forEach(b => b.addEventListener('click', () => apply(b.dataset.sel)));
+    apply('.highlight');
+</script>
+</body>
+</html>

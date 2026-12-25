@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clase 2 — Material del alumno</title>
+<style>
+  :root { --ink:#1e293b; --muted:#64748b; --line:#cbd5e1; --accent:#2563eb; --soft:#f1f5f9; --ok:#15803d; --bad:#dc2626; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .page { max-width:820px; margin:0 auto; padding:40px 16px 64px; }
+  header.top { border-bottom:2px solid var(--ink); padding-bottom:14px; margin-bottom:28px; }
+  .kicker { font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  h1 { margin:.2em 0 .1em; font-size:1.9rem; }
+  .sub { color:var(--muted); margin:0; }
+  h2 { font-size:1.25rem; margin:40px 0 12px; padding-top:8px; border-top:1px solid var(--line); }
+  h3 { font-size:1rem; margin:20px 0 6px; }
+  code { background:var(--soft); padding:1px 5px; border-radius:4px; font-size:.9em; }
+  pre { background:var(--soft); padding:14px; border-radius:8px; overflow-x:auto; font-size:.85rem; line-height:1.45; }
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:.93rem; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--soft); }
+  td.n { text-align:right; white-space:nowrap; }
+  ul.check { list-style:none; padding-left:0; }
+  ul.check li::before { content:"☐ "; color:var(--accent); }
+  .box { border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; padding:12px 16px; background:#f8fafc; margin:14px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .card b { display:block; margin-bottom:4px; }
+  .swatches { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; }
+  .sw { border:1px solid var(--line); border-radius:6px; overflow:hidden; font-size:.8rem; }
+  .sw i { display:block; height:34px; background:var(--c); }
+  .sw span { display:block; padding:4px 8px; }
+  .quiz fieldset { border:1px solid var(--line); border-radius:8px; padding:10px 14px 12px; margin:0 0 12px; }
+  .quiz legend { font-weight:600; padding:0 4px; }
+  .quiz label { display:block; padding:3px 0; cursor:pointer; }
+  .quiz fieldset.ok { border-color:var(--ok); background:#f0fdf4; }
+  .quiz fieldset.bad { border-color:var(--bad); background:#fef2f2; }
+  .quiz button { padding:10px 18px; border:0; border-radius:8px; background:var(--accent); color:#fff; font:inherit; cursor:pointer; }
+  #score { margin-left:12px; font-weight:700; }
+  .break { page-break-before:always; }
+  @media print { .page { padding-top:0; } .quiz button, #score { display:none; } h2 { break-after:avoid; } pre, .box, table, fieldset { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <div class="kicker">Clase 2 de 16 · CSS3</div>
+  <h1>CSS3, diseño de interfaces y Responsive Design</h1>
+  <p class="sub">Proyecto integrador: <strong>User Management System</strong></p>
+</header>
+
+<h2>1. Resumen de la clase</h2>
+
+<h3>Anatomía de una regla</h3>
+<pre>selector {
+    propiedad: valor;
+}</pre>
+<p>En el proyecto usamos <strong>CSS externo</strong>: <code>&lt;link rel="stylesheet" href="css/styles.css"&gt;</code> en el <code>head</code> de cada página.</p>
+
+<h3>Selectores</h3>
+<table>
+  <tr><th>Tipo</th><th>Ejemplo</th><th>Selecciona</th></tr>
+  <tr><td>Universal</td><td><code>*</code></td><td>Todos los elementos</td></tr>
+  <tr><td>Etiqueta</td><td><code>p</code></td><td>Todos los párrafos</td></tr>
+  <tr><td>Clase</td><td><code>.card</code></td><td>Elementos con esa clase</td></tr>
+  <tr><td>ID</td><td><code>#register-form</code></td><td>El elemento con ese id</td></tr>
+  <tr><td>Atributo</td><td><code>input[type="email"]</code></td><td>Inputs de tipo email</td></tr>
+  <tr><td>Descendiente</td><td><code>nav a</code></td><td>Enlaces dentro de nav</td></tr>
+  <tr><td>Hijo directo</td><td><code>nav &gt; a</code></td><td>Enlaces hijos directos de nav</td></tr>
+  <tr><td>Pseudoclase</td><td><code>button:hover</code></td><td>Botón bajo el cursor</td></tr>
+  <tr><td>Pseudoelemento</td><td><code>p::first-letter</code></td><td>Primera letra del párrafo</td></tr>
+</table>
+
+<div class="box">
+  <strong>Especificidad</strong> (de mayor a menor): inline → <code>#id</code> → <code>.clase</code> / atributo / pseudoclase → etiqueta.
+  Con igual especificidad, gana la <strong>última</strong> regla. <code>color</code> y <code>font-family</code> se heredan; <code>margin</code>, <code>padding</code> y <code>border</code> no.
+</div>
+
+<h3>Box Model</h3>
+<p><strong>content → padding → border → margin.</strong> Con <code>content-box</code>, <code>width: 300px; padding: 20px; border: 2px</code> mide 300 + 40 + 4 = <strong>344 px</strong>. Con <code>border-box</code> mide 300 px.</p>
+<pre>*, *::before, *::after {
+    box-sizing: border-box;
+}</pre>
+
+<h3>Unidades</h3>
+<table>
+  <tr><th>Unidad</th><th>Referencia</th><th>Uso habitual</th></tr>
+  <tr><td><code>px</code></td><td>Píxeles CSS</td><td>Bordes y detalles</td></tr>
+  <tr><td><code>%</code></td><td>Depende de la propiedad</td><td>Anchos relativos</td></tr>
+  <tr><td><code>rem</code></td><td>Fuente del elemento raíz</td><td>Tipografía y espaciado</td></tr>
+  <tr><td><code>em</code></td><td>Fuente del elemento</td><td>Componentes</td></tr>
+  <tr><td><code>vw</code> / <code>vh</code></td><td>Ancho / alto del viewport</td><td>Secciones de pantalla</td></tr>
+  <tr><td><code>fr</code></td><td>Fracción del espacio en Grid</td><td>Columnas</td></tr>
+</table>
+
+<div class="grid">
+  <div class="card"><b>Flexbox</b>Un eje. Navegación, botones, alineaciones. <code>justify-content</code> = eje principal, <code>align-items</code> = eje transversal.</div>
+  <div class="card"><b>CSS Grid</b>Filas y columnas. Dashboards, galerías, layouts. <code>grid-template-columns: repeat(3, 1fr)</code>.</div>
+  <div class="card"><b>Mobile First</b>Estilos base para celular y <code>@media (min-width: …)</code> para pantallas más grandes.</div>
+</div>
+
+<h3>Sistema de diseño del proyecto</h3>
+<div class="swatches">
+  <div class="sw"><i style="--c:#2563eb"></i><span>primary #2563EB</span></div>
+  <div class="sw"><i style="--c:#172554"></i><span>secondary #172554</span></div>
+  <div class="sw"><i style="--c:#f1f5f9"></i><span>background #F1F5F9</span></div>
+  <div class="sw"><i style="--c:#ffffff"></i><span>surface #FFFFFF</span></div>
+  <div class="sw"><i style="--c:#1e293b"></i><span>text #1E293B</span></div>
+  <div class="sw"><i style="--c:#64748b"></i><span>muted #64748B</span></div>
+  <div class="sw"><i style="--c:#cbd5e1"></i><span>border #CBD5E1</span></div>
+  <div class="sw"><i style="--c:#dc2626"></i><span>danger #DC2626</span></div>
+</div>
+
+<h2 class="break">2. Desafío individual — Diseñar la página de contacto</h2>
+<p>Aplicá <code>styles.css</code> a tu <code>contact.html</code> de la clase anterior. <strong>No crees una hoja de estilos nueva</strong>: reutilizá las clases existentes.</p>
+<ul class="check">
+  <li>Incorporar la hoja de estilos externa</li>
+  <li>Reutilizar el header y el footer</li>
+  <li>Utilizar las clases <code>container</code> y <code>card</code></li>
+  <li>Organizar los campos mediante <code>form-group</code></li>
+  <li>Aplicar estilos a los botones</li>
+  <li>Mantener los labels y las validaciones HTML</li>
+  <li>Verificar el diseño en una pantalla móvil (DevTools → Ctrl+Shift+M)</li>
+  <li>Evitar el desplazamiento horizontal innecesario</li>
+</ul>
+<div class="box"><strong>Extra:</strong> cambiá <code>--color-primary</code> en <code>:root</code> y observá qué componentes cambian.</div>
+
+<h3>Versionar los cambios</h3>
+<pre>git status
+git diff
+git add frontend/
+git commit -m "Add responsive CSS styles and reusable components"
+git push
+
+git diff HEAD~1 HEAD   # diferencias entre los dos últimos commits</pre>
+
+<h2>3. Autoevaluación</h2>
+<form class="quiz" id="quiz">
+  <fieldset data-a="b"><legend>1. ¿Qué responsabilidad tiene CSS?</legend>
+    <label><input type="radio" name="q1" value="a"> Almacenar información</label>
+    <label><input type="radio" name="q1" value="b"> Definir la presentación visual</label>
+    <label><input type="radio" name="q1" value="c"> Implementar APIs REST</label>
+  </fieldset>
+  <fieldset data-a="b"><legend>2. ¿Qué selector representa una clase?</legend>
+    <label><input type="radio" name="q2" value="a"> #card</label>
+    <label><input type="radio" name="q2" value="b"> .card</label>
+    <label><input type="radio" name="q2" value="c"> card</label>
+  </fieldset>
+  <fieldset data-a="c"><legend>3. ¿Qué propiedad representa el espacio interior de una caja?</legend>
+    <label><input type="radio" name="q3" value="a"> margin</label>
+    <label><input type="radio" name="q3" value="b"> border</label>
+    <label><input type="radio" name="q3" value="c"> padding</label>
+  </fieldset>
+  <fieldset data-a="a"><legend>4. ¿Qué hace box-sizing: border-box?</legend>
+    <label><input type="radio" name="q4" value="a"> Incluye padding y borde en el ancho declarado</label>
+    <label><input type="radio" name="q4" value="b"> Elimina los bordes</label>
+    <label><input type="radio" name="q4" value="c"> Incluye los márgenes en el ancho declarado</label>
+  </fieldset>
+  <fieldset data-a="b"><legend>5. ¿Qué propiedad distribuye elementos sobre el eje principal de Flexbox?</legend>
+    <label><input type="radio" name="q5" value="a"> align-items</label>
+    <label><input type="radio" name="q5" value="b"> justify-content</label>
+    <label><input type="radio" name="q5" value="c"> font-size</label>
+  </fieldset>
+  <fieldset data-a="a"><legend>6. ¿Qué herramienta es especialmente útil para distribuir elementos en filas y columnas?</legend>
+    <label><input type="radio" name="q6" value="a"> CSS Grid</label>
+    <label><input type="radio" name="q6" value="b"> HTML semántico</label>
+    <label><input type="radio" name="q6" value="c"> LocalStorage</label>
+  </fieldset>
+  <fieldset data-a="c"><legend>7. ¿Qué permite una media query?</legend>
+    <label><input type="radio" name="q7" value="a"> Conectar una base de datos</label>
+    <label><input type="radio" name="q7" value="b"> Crear un commit</label>
+    <label><input type="radio" name="q7" value="c"> Aplicar estilos según condiciones del entorno</label>
+  </fieldset>
+  <fieldset data-a="a"><legend>8. ¿Cuál es una ventaja de las variables CSS?</legend>
+    <label><input type="radio" name="q8" value="a"> Reutilizar valores y mantener consistencia</label>
+    <label><input type="radio" name="q8" value="b"> Reemplazar HTML</label>
+    <label><input type="radio" name="q8" value="c"> Eliminar la necesidad de Git</label>
+  </fieldset>
+  <button type="button" id="check">Corregir respuestas</button><span id="score"></span>
+</form>
+
+<h2 class="break">4. Tarea — Transformar el portfolio personal</h2>
+<p>Retomá el portfolio de la clase 1 e incorporale CSS.</p>
+<ul class="check">
+  <li>Identidad visual consistente</li>
+  <li>Navegación con Flexbox</li>
+  <li>Sección de proyectos con CSS Grid</li>
+  <li>Variables CSS en <code>:root</code></li>
+  <li>Botones reutilizables</li>
+  <li>Diseño responsive (Mobile First)</li>
+</ul>
+<div class="box"><strong>Restricciones:</strong> no usar Bootstrap, Tailwind CSS ni JavaScript. El objetivo es entender los fundamentos antes de usar frameworks.</div>
+
+<h3>Criterios de evaluación</h3>
+<table>
+  <tr><th>Criterio</th><th style="text-align:right">Puntos</th><th style="text-align:right">Obtenido</th></tr>
+  <tr><td>Organización de la hoja de estilos</td><td class="n">10</td><td class="n">____</td></tr>
+  <tr><td>Selectores, cascada y especificidad</td><td class="n">15</td><td class="n">____</td></tr>
+  <tr><td>Box Model y unidades</td><td class="n">15</td><td class="n">____</td></tr>
+  <tr><td>Implementación de Flexbox</td><td class="n">15</td><td class="n">____</td></tr>
+  <tr><td>Implementación de CSS Grid</td><td class="n">15</td><td class="n">____</td></tr>
+  <tr><td>Responsive Design</td><td class="n">15</td><td class="n">____</td></tr>
+  <tr><td>Consistencia visual y reutilización</td><td class="n">10</td><td class="n">____</td></tr>
+  <tr><td>Git y GitHub</td><td class="n">5</td><td class="n">____</td></tr>
+  <tr><th>Total</th><th style="text-align:right">100</th><th style="text-align:right">____</th></tr>
+</table>
+
+<h2>5. Recursos</h2>
+<table>
+  <tr><th>Recurso</th><th>Contenido</th></tr>
+  <tr><td><a href="https://developer.mozilla.org/es/docs/Web/CSS">MDN — CSS</a></td><td>Documentación de referencia</td></tr>
+  <tr><td><a href="https://flexboxfroggy.com/#es">Flexbox Froggy</a></td><td>Juego para practicar Flexbox</td></tr>
+  <tr><td><a href="https://cssgridgarden.com/#es">Grid Garden</a></td><td>Juego para practicar Grid</td></tr>
+  <tr><td><a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/">CSS-Tricks — Flexbox</a></td><td>Guía visual de Flexbox</td></tr>
+  <tr><td><a href="https://css-tricks.com/snippets/css/complete-guide-grid/">CSS-Tricks — Grid</a></td><td>Guía de CSS Grid</td></tr>
+  <tr><td><a href="https://developer.chrome.com/docs/devtools">Chrome DevTools</a></td><td>Inspección y depuración</td></tr>
+</table>
+
+<div class="box">
+  <strong>Usar la IA como mentor:</strong> “Actuá como mentor de desarrollo frontend. Estoy aprendiendo Flexbox y necesito centrar un elemento horizontal y verticalmente. Explicame cómo funcionan los ejes y orientame para resolverlo sin entregarme directamente el código completo.”
+</div>
+
+</div>
+<script>
+  document.getElementById('check').addEventListener('click', () => {
+    let ok = 0;
+    const sets = document.querySelectorAll('#quiz fieldset');
+    sets.forEach(fs => {
+      const picked = fs.querySelector('input:checked');
+      const right = picked && picked.value === fs.dataset.a;
+      fs.classList.toggle('ok', !!right);
+      fs.classList.toggle('bad', !right);
+      if (right) ok++;
+    });
+    document.getElementById('score').textContent = ok + ' / ' + sets.length;
+  });
+</script>
+</body>
+</html>

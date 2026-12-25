@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+    DEMO BLOQUE 2 — Cascada, especificidad y herencia
+    Ciclo sugerido: predecir → experimentar → comprender.
+    1) Preguntá de qué color será el h1. Abrí la página.
+    2) Comentá la regla #title y recargá. ¿Y ahora?
+    3) Comentá .heading. ¿Y ahora?
+    4) Descomentá el style inline del h1. ¿Quién gana?
+    5) Abrí DevTools (F12) → pestaña Styles: se ven las reglas tachadas.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cascada y especificidad</title>
+
+    <style>
+        /* ===== Especificidad ===== */
+        h1 {
+            color: red;          /* etiqueta: la más débil */
+        }
+
+        .heading {
+            color: blue;         /* clase: gana a la etiqueta */
+        }
+
+        #title {
+            color: green;        /* id: gana a la clase */
+        }
+
+        /* ===== Misma especificidad: gana la última ===== */
+        .box { background-color: lightyellow; }
+        .box { background-color: lightgreen; }   /* ← esta se aplica */
+
+        /* ===== Herencia ===== */
+        .parent {
+            font-family: Georgia, serif;   /* SE hereda */
+            color: #1e293b;                /* SE hereda */
+            border: 2px solid #2563eb;     /* NO se hereda */
+            padding: 16px;                 /* NO se hereda */
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="title" class="heading">Bienvenido</h1>
+    <!-- Paso 4: reemplazar la línea anterior por esta:
+    <h1 id="title" class="heading" style="color: orange;">Bienvenido</h1>
+    -->
+
+    <div class="box">Tengo dos reglas con la misma especificidad. ¿De qué color es mi fondo?</div>
+
+    <div class="parent">
+        Soy el padre: tengo borde y tipografía serif.
+        <p>Soy el hijo: heredé la tipografía y el color, pero no el borde ni el padding.</p>
+    </div>
+
+    <!--
+        Buena práctica: priorizar clases reutilizables.
+        Evitar abusar de !important: rompe la cascada y hace
+        difícil saber por qué un estilo se aplica.
+    -->
+
+</body>
+</html>
