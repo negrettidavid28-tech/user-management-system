@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!--
+    DEMO BLOQUE 3 — Box Model (25–40 min)
+    Mover los controles y comparar content-box vs border-box.
+    Pregunta: con width 300, padding 20 y border 2, ¿cuánto mide la caja?
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab: Box Model</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f1f5f9; color: #1e293b; }
+        .wrap { max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+        h1 { margin-top: 0; }
+        .lab { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        @media (min-width: 768px) { .lab { grid-template-columns: 300px 1fr; } }
+        .panel { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; }
+        label { display: flex; justify-content: space-between; font-size: 14px; margin-top: 12px; }
+        input[type="range"] { width: 100%; }
+        .toggle { display: flex; gap: 8px; margin-top: 8px; }
+        .toggle button { flex: 1; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; cursor: pointer; font: 14px Consolas, monospace; }
+        .toggle button[aria-pressed="true"] { background: #2563eb; color: #fff; border-color: #2563eb; }
+        .stats { margin-top: 16px; font-size: 14px; }
+        .stats div { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #e2e8f0; }
+        pre { background: #172554; color: #e2e8f0; padding: 12px; border-radius: 6px; font-size: 14px; overflow-x: auto; }
+
+        .viz { overflow-x: auto; padding: 8px; }
+        .margin-layer { display: inline-block; background: #fde68a; position: relative; }
+        .box { background: #86efac; border-style: solid; border-color: #1e293b; }
+        .content { background: #93c5fd; display: flex; align-items: center; justify-content: center; height: 80px; font: 13px Consolas, monospace; }
+        .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; margin-top: 12px; }
+        .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border-radius: 2px; background: var(--c); }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>Laboratorio: Box Model</h1>
+
+    <div class="lab">
+        <div class="panel">
+            <strong>box-sizing</strong>
+            <div class="toggle" id="sizing">
+                <button data-v="content-box">content-box</button>
+                <button data-v="border-box">border-box</button>
+            </div>
+
+            <label>width <output id="o-width"></output></label>
+            <input type="range" id="width" min="60" max="320" value="140">
+
+            <label>padding <output id="o-padding"></output></label>
+            <input type="range" id="padding" min="0" max="50" value="20">
+
+            <label>border <output id="o-border"></output></label>
+            <input type="range" id="border" min="0" max="20" value="5">
+
+            <label>margin <output id="o-margin"></output></label>
+            <input type="range" id="margin" min="0" max="50" value="20">
+
+            <div class="stats">
+                <div><span>Ancho del contenido</span><strong id="s-content"></strong></div>
+                <div><span>Ancho con borde</span><strong id="s-border"></strong></div>
+                <div><span>Ancho incluyendo márgenes</span><strong id="s-total"></strong></div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="viz">
+                <div class="margin-layer" id="marginLayer">
+                    <div class="box" id="box">
+                        <div class="content" id="content">content</div>
+                    </div>
+                </div>
+            </div>
+            <div class="legend">
+                <span style="--c:#fde68a">margin</span>
+                <span style="--c:#1e293b">border</span>
+                <span style="--c:#86efac">padding</span>
+                <span style="--c:#93c5fd">content</span>
+            </div>
+            <pre id="code"></pre>
+        </div>
+    </div>
+</div>
+
+<script>
+    const $ = id => document.getElementById(id);
+    let sizing = 'content-box';
+
+    function render() {
+        const w = +$('width').value, p = +$('padding').value, b = +$('border').value, m = +$('margin').value;
+        ['width', 'padding', 'border', 'margin'].forEach(k => $('o-' + k).textContent = $(k).value + ' px');
+
+        const contentW = sizing === 'content-box' ? w : Math.max(0, w - 2 * p - 2 * b);
+        const borderW = sizing === 'content-box' ? w + 2 * p + 2 * b : Math.max(w, 2 * p + 2 * b);
+
+        $('box').style.cssText = `border-width:${b}px;padding:${p}px;`;
+        $('content').style.width = contentW + 'px';
+        $('marginLayer').style.padding = m + 'px';
+
+        $('s-content').textContent = contentW + ' px';
+        $('s-border').textContent = borderW + ' px';
+        $('s-total').textContent = (borderW + 2 * m) + ' px';
+
+        $('code').textContent =
+`.box {
+    box-sizing: ${sizing};
+    width: ${w}px;
+    padding: ${p}px;
+    border: ${b}px solid;
+    margin: ${m}px;
+}`;
+        document.querySelectorAll('#sizing button').forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.v === sizing));
+    }
+
+    document.querySelectorAll('input[type="range"]').forEach(i => i.addEventListener('input', render));
+    document.querySelectorAll('#sizing button').forEach(btn => btn.addEventListener('click', () => { sizing = btn.dataset.v; render(); }));
+    render();
+</script>
+</body>
+</html>

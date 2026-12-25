@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!--
+    DEMO BLOQUE 5 — CSS Grid (55–65 min)
+    Mostrar que Grid trabaja en DOS ejes (filas y columnas)
+    y que fr reparte el espacio disponible.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab: CSS Grid</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f1f5f9; color: #1e293b; }
+        .wrap { max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+        h1 { margin-top: 0; }
+        .lab { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        @media (min-width: 768px) { .lab { grid-template-columns: 300px 1fr; } }
+        .panel { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; }
+        .field { margin-bottom: 16px; }
+        .field > span { display: block; font-weight: bold; font-size: 14px; margin-bottom: 6px; font-family: Consolas, monospace; }
+        .opts { display: flex; gap: 6px; }
+        .opts label { flex: 1; text-align: center; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px; cursor: pointer; }
+        .opts input { display: none; }
+        .opts label:has(input:checked) { background: #2563eb; color: #fff; border-color: #2563eb; }
+        input[type="range"] { width: 100%; }
+        pre { background: #172554; color: #e2e8f0; padding: 12px; border-radius: 6px; font-size: 14px; overflow-x: auto; }
+
+        #grid { display: grid; background: #e2e8f0; border: 2px dashed #64748b; border-radius: 8px; padding: 8px; }
+        .cell { background: #2563eb; color: #fff; font-weight: bold; border-radius: 6px; min-height: 70px; display: flex; align-items: center; justify-content: center; }
+        .cell:nth-child(odd) { background: #172554; }
+
+        .compare { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
+        @media (min-width: 768px) { .compare { grid-template-columns: 1fr 1fr; } }
+        .compare article { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; }
+        .compare h3 { margin-top: 0; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>Laboratorio: CSS Grid</h1>
+
+    <div class="lab">
+        <form class="panel" id="controls">
+            <div class="field">
+                <span>Cantidad de columnas</span>
+                <div class="opts">
+                    <label><input type="radio" name="cols" value="1">1</label>
+                    <label><input type="radio" name="cols" value="2">2</label>
+                    <label><input type="radio" name="cols" value="3" checked>3</label>
+                    <label><input type="radio" name="cols" value="4">4</label>
+                </div>
+            </div>
+            <div class="field">
+                <span>column-gap: <output id="cg"></output></span>
+                <input type="range" name="colgap" min="0" max="40" value="12">
+            </div>
+            <div class="field">
+                <span>row-gap: <output id="rg"></output></span>
+                <input type="range" name="rowgap" min="0" max="40" value="12">
+            </div>
+            <div class="field">
+                <span>Cantidad de elementos: <output id="n"></output></span>
+                <input type="range" name="items" min="1" max="12" value="6">
+            </div>
+            <pre id="code"></pre>
+        </form>
+
+        <div class="panel">
+            <div id="grid"></div>
+        </div>
+    </div>
+
+    <div class="compare">
+        <article>
+            <h3>Flexbox</h3>
+            <p>Distribución en <strong>un eje</strong> principal.</p>
+            <p>Ideal para navegación, botones, alineaciones y componentes.</p>
+        </article>
+        <article>
+            <h3>CSS Grid</h3>
+            <p>Distribución en <strong>filas y columnas</strong>.</p>
+            <p>Ideal para dashboards, galerías y layouts generales.</p>
+        </article>
+    </div>
+    <p>No son excluyentes: en aplicaciones reales se usan juntos. Esta misma página usa Grid para el layout y Flexbox dentro de los controles.</p>
+</div>
+
+<script>
+    const form = document.getElementById('controls');
+    const grid = document.getElementById('grid');
+
+    function render() {
+        const d = new FormData(form);
+        const cols = d.get('cols'), cg = d.get('colgap') + 'px', rg = d.get('rowgap') + 'px', n = +d.get('items');
+        grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+        grid.style.columnGap = cg;
+        grid.style.rowGap = rg;
+        grid.innerHTML = Array.from({ length: n }, (_, i) => `<div class="cell">${i + 1}</div>`).join('');
+        document.getElementById('cg').textContent = cg;
+        document.getElementById('rg').textContent = rg;
+        document.getElementById('n').textContent = n;
+        document.getElementById('code').textContent =
+`.container {
+    display: grid;
+    grid-template-columns: repeat(${cols}, 1fr);
+    column-gap: ${cg};
+    row-gap: ${rg};
+}`;
+    }
+
+    form.addEventListener('input', render);
+    render();
+</script>
+</body>
+</html>

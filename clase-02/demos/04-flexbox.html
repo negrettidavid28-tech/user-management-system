@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!--
+    DEMO BLOQUE 4 — Flexbox (40–55 min)
+    Antes de cada cambio, pedile al alumno que prediga el resultado.
+    Al final: ¿cómo harías que los enlaces del header queden debajo del título?
+    (respuesta: flex-direction: column en .header)
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab: Flexbox</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f1f5f9; color: #1e293b; }
+        .wrap { max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+        h1 { margin-top: 0; }
+        .lab { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        @media (min-width: 768px) { .lab { grid-template-columns: 300px 1fr; } }
+        .panel { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; }
+        fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+        legend { font-weight: bold; font-size: 14px; margin-bottom: 6px; font-family: Consolas, monospace; }
+        .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+        .opts label { font: 13px Consolas, monospace; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; cursor: pointer; }
+        .opts input { display: none; }
+        .opts label:has(input:checked) { background: #2563eb; color: #fff; border-color: #2563eb; }
+        input[type="range"] { width: 100%; }
+        pre { background: #172554; color: #e2e8f0; padding: 12px; border-radius: 6px; font-size: 14px; overflow-x: auto; }
+        button.copy { padding: 8px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; cursor: pointer; }
+
+        #container {
+            display: flex; min-height: 300px; background: #e2e8f0;
+            border: 2px dashed #64748b; border-radius: 8px; padding: 8px;
+        }
+        .item {
+            width: 70px; height: 70px; border-radius: 6px; color: #fff; font-weight: bold;
+            display: flex; align-items: center; justify-content: center; background: #2563eb;
+        }
+        .item:nth-child(2) { background: #172554; height: 100px; }
+        .item:nth-child(3) { background: #0ea5e9; height: 50px; }
+
+        .example { margin-top: 32px; }
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 20px; background: #172554; color: #fff; border-radius: 8px; }
+        .header h2 { margin: 0; font-size: 1.1rem; }
+        .navigation { display: flex; gap: 20px; }
+        .navigation a { color: #fff; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>Laboratorio: Flexbox</h1>
+
+    <div class="lab">
+        <form class="panel" id="controls">
+            <fieldset>
+                <legend>flex-direction</legend>
+                <div class="opts">
+                    <label><input type="radio" name="flex-direction" value="row" checked>row</label>
+                    <label><input type="radio" name="flex-direction" value="column">column</label>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>justify-content</legend>
+                <div class="opts">
+                    <label><input type="radio" name="justify-content" value="flex-start" checked>flex-start</label>
+                    <label><input type="radio" name="justify-content" value="center">center</label>
+                    <label><input type="radio" name="justify-content" value="flex-end">flex-end</label>
+                    <label><input type="radio" name="justify-content" value="space-between">space-between</label>
+                    <label><input type="radio" name="justify-content" value="space-around">space-around</label>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>align-items</legend>
+                <div class="opts">
+                    <label><input type="radio" name="align-items" value="stretch">stretch</label>
+                    <label><input type="radio" name="align-items" value="flex-start" checked>flex-start</label>
+                    <label><input type="radio" name="align-items" value="center">center</label>
+                    <label><input type="radio" name="align-items" value="flex-end">flex-end</label>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>gap: <span id="gapOut">12px</span></legend>
+                <input type="range" name="gap" min="0" max="48" value="12">
+            </fieldset>
+
+            <pre id="code"></pre>
+            <button type="button" class="copy" id="copy">Copiar CSS</button>
+        </form>
+
+        <div class="panel">
+            <div id="container">
+                <div class="item">1</div>
+                <div class="item">2</div>
+                <div class="item">3</div>
+            </div>
+            <p style="font-size:13px;color:#64748b">
+                Con <code>align-items: stretch</code> sólo se estiran los elementos sin altura fija en el eje transversal.
+            </p>
+        </div>
+    </div>
+
+    <section class="example">
+        <h2>Aplicación práctica: barra de navegación</h2>
+        <header class="header">
+            <h2>User Management System</h2>
+            <nav class="navigation">
+                <a href="#">Inicio</a>
+                <a href="#">Registrar usuario</a>
+            </nav>
+        </header>
+    </section>
+</div>
+
+<script>
+    const form = document.getElementById('controls');
+    const box = document.getElementById('container');
+    const code = document.getElementById('code');
+
+    function render() {
+        const d = new FormData(form);
+        const css = {
+            'flex-direction': d.get('flex-direction'),
+            'justify-content': d.get('justify-content'),
+            'align-items': d.get('align-items'),
+            'gap': d.get('gap') + 'px'
+        };
+        Object.entries(css).forEach(([k, v]) => box.style.setProperty(k, v));
+        document.getElementById('gapOut').textContent = css.gap;
+        code.textContent = '.container {\n    display: flex;\n' +
+            Object.entries(css).map(([k, v]) => `    ${k}: ${v};`).join('\n') + '\n}';
+    }
+
+    form.addEventListener('input', render);
+    document.getElementById('copy').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(code.textContent); } catch (e) {}
+    });
+    render();
+</script>
+</body>
+</html>

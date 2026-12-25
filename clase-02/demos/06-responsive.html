@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!--
+    DEMO BLOQUE 6 — Responsive Design (65–80 min)
+    Dos formas de usarla:
+    1) Simulador: mover el control de ancho (arriba).
+    2) Real: abrir DevTools (F12) → Toggle device toolbar (Ctrl+Shift+M)
+       y achicar la ventana. La grilla de abajo usa media queries reales.
+    Recordar: lo que se cambia en DevTools NO se guarda en el archivo.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab: Responsive</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f1f5f9; color: #1e293b; }
+        .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+        h1 { margin-top: 0; }
+        .panel { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin-bottom: 24px; }
+        .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .presets button { padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; cursor: pointer; }
+        input[type="range"] { width: 100%; }
+        .ticks { display: flex; justify-content: space-between; font-size: 12px; color: #64748b; }
+        .status { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 12px 0; }
+        .status strong { font-size: 1.4rem; color: #2563eb; }
+        code.big { background: #172554; color: #e2e8f0; padding: 6px 10px; border-radius: 6px; }
+
+        .frame-outer { overflow-x: auto; }
+        .frame { margin: 0 auto; border: 2px solid #1e293b; border-radius: 10px; background: #f8fafc; padding: 12px; transition: width .2s; }
+        .sim-grid { display: grid; gap: 12px; }
+        .sim-grid div, .features article { background: #2563eb; color: #fff; border-radius: 6px; padding: 16px; text-align: center; font-weight: bold; }
+
+        /* ===== Media queries reales (Mobile First) ===== */
+        .features { display: grid; grid-template-columns: 1fr; gap: 20px; }
+
+        @media (min-width: 768px) {
+            .features { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .features { grid-template-columns: repeat(4, 1fr); }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>Laboratorio: Responsive Design</h1>
+
+    <section class="panel">
+        <h2>1. Simulador</h2>
+        <div class="presets">
+            <button data-w="1200">Desktop</button>
+            <button data-w="768">Tablet</button>
+            <button data-w="375">Mobile</button>
+        </div>
+        <label for="vw">Ancho del viewport: <span id="vwOut"></span></label>
+        <input type="range" id="vw" min="320" max="1200" value="1200">
+        <div class="ticks"><span>320</span><span>768</span><span>1024</span><span>1200</span></div>
+
+        <div class="status">
+            <span>Columnas activas: <strong id="cols"></strong></span>
+            <code class="big" id="rule"></code>
+        </div>
+
+        <div class="frame-outer">
+            <div class="frame" id="frame">
+                <div class="sim-grid" id="sim">
+                    <div>Registrar</div><div>Consultar</div><div>Editar</div><div>Eliminar</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>2. Media queries reales</h2>
+        <p>Achicá la ventana o usá DevTools. Esta grilla cambia de 1 → 2 → 4 columnas.</p>
+        <div class="features">
+            <article>Registrar</article>
+            <article>Consultar</article>
+            <article>Editar</article>
+            <article>Eliminar</article>
+        </div>
+    </section>
+</div>
+
+<script>
+    const vw = document.getElementById('vw');
+    function render() {
+        const w = +vw.value;
+        const cols = w >= 1024 ? 4 : w >= 768 ? 2 : 1;
+        document.getElementById('vwOut').textContent = w + 'px';
+        document.getElementById('frame').style.width = w + 'px';
+        document.getElementById('sim').style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+        document.getElementById('cols').textContent = cols;
+        document.getElementById('rule').textContent = `grid-template-columns: repeat(${cols}, 1fr);`;
+    }
+    vw.addEventListener('input', render);
+    document.querySelectorAll('.presets button').forEach(b => b.addEventListener('click', () => { vw.value = b.dataset.w; render(); }));
+    render();
+</script>
+</body>
+</html>
